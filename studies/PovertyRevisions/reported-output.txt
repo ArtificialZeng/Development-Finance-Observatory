@@ -1,0 +1,155 @@
+======================================================================
+[1] EMBEDDED TRANSCRIPT INTEGRITY & COVERAGE AUDIT
+
+Transcript UTF-8 bytes : 6090 (expected 6090)
+Transcript SHA256      : 42149103564b7b474f974e298ec7d062ee1b9f02ca8e6a6b6f4d6d0bd71c0361
+SHA256 verification    : PASS
+Deduplicated economies : 218 total | March=217 (raw CSV=219 incl. 2 CHN subnational)
+September=218 (raw CSV=220 incl. 2 CHN subnational)
+Common economies       : 217 | Sept-only additions: ['GRL']
+Common pop changes     : 0 economies changed population between M and S
+Country rate grid      : All 435 country headcounts exact multiples of 0.00005 = True
+
+[2] DISPLAY ROUNDING vs UNROUNDED GLOBAL HEADCOUNT AUDIT
+
+March 2026 WLD rate    : 0.09975934868218893 (9.975935%, 1-dec display: 10.0%, already < 10%)
+Sept  2026 WLD rate    : 0.09793789037956904 (9.793789%, 1-dec display: 9.8%)
+Unrounded rate drop    : 0.182146 percentage points (naive display diff: 0.200000 pp)
+
+[3] PRE-FROZEN PRIMARY HYPOTHESIS TEST (YEAR=2026, $3.00/DAY, 2021 PPP)
+
+WLD March pop_in_poverty (int) : 826,023,194
+WLD Sept  pop_in_poverty (int) : 810,946,777
+Official WLD net downward (D1) : 15,076,417 people
+IND March poor (pop * rate)    : 35,143,688.7088 (pop=1,476,625,576, rate=0.0238)
+IND Sept  poor (pop * rate)    : 20,598,926.7852 (pop=1,476,625,576, rate=0.01395)
+IND downward revision (Num)    : 14,544,761.9236 people
+Common 217 gross |rev| sum(D2) : 21,100,599.38985 people
+Ratio 1 (IND / Official Net)   : 0.964735979616 (96.473598%) [Threshold >= 90.0%] -> PASS
+Ratio 2 (IND / Common Gross)   : 0.689305628474 (68.930563%) [Threshold <  50.0%] -> FAIL
+Condition 0 (Global net down)  : True
+PRE-FROZEN CONJUNCTIVE VERDICT : REFUTED (NEGATIVE RESULT)
+
+[4] GLOBAL RECONCILIATION & CROSS-COUNTRY OFFSETTING LEDGER
+
+March pop sum vs WLD_M_pop     : 8,280,158,253 vs 8,280,158,253 (residual = 0)
+Sept  pop sum vs WLD_S_pop     : 8,280,214,874 vs 8,280,214,874 (residual = 0)
+Pop coverage change (S - M)    : +56,621 (GRL = +56,621)
+March poor sum vs WLD_M_pip    : 826,023,194.30475 vs 826,023,194 (int rounding diff = +0.30475)
+March poor sum vs WLD_M_prod   : diff = +0.000018657155 people
+Sept  poor sum vs WLD_S_pip    : 810,946,776.64910 vs 810,946,777 (int rounding diff = -0.35090)
+Sept  poor sum vs WLD_S_prod   : diff = +0.000010929282 people
+Common 217 net downward (M-S)  : 15,076,457.29035
+
+⚬ IND downward (1 econ)      : +14,544,761.92360
+
+⚬ Other downward (25 econs) : +3,543,766.41650
+
+⚬ Upward revised (56 econs) : -3,012,071.04975 (S-M = +3,012,071.04975)
+
+⚬ Unchanged (135 econs)     : 0.00000 (17 at zero, 118 positive unchanged)
+Non-IND 216 net change (S-M)   : -531,695.36675 (net downward M-S = +531,695.36675)
+Non-IND 216 gross |rev| sum    : 6,555,837.46625 (31.069437% of common gross)
+Non-IND upward/downward offset : 84.996320% of non-IND downward cancelled by upward
+Less Sept added GRL poor       : -39.63470
+Equals all-economy sum (M-S)   : 15,076,417.65565
+Less integer rounding shift    : -0.65565
+Equals Official WLD int (M-S)  : 15,076,417
+======================================================================
+[5] LARGEST OPPOSITE-DIRECTION (UPWARD) & SAME-DIRECTION (DOWNWARD) REVISIONS
+======================================================================
+Top 15 Upward Revisions (S - M > 0, opposite to India):
+
+1. BGD | pop=177,818,044 | M=0.03800 -> S=0.04060 | S-M = +462,326.9144
+
+2. PHL | pop=117,724,471 | M=0.08225 -> S=0.08580 | S-M = +417,921.8720
+
+3. SSD | pop= 12,436,037 | M=0.82050 -> S=0.84205 | S-M = +267,996.5974
+
+4. NGA | pop=242,431,832 | M=0.39185 -> S=0.39295 | S-M = +266,675.0152
+
+5. MMR | pop= 55,184,819 | M=0.14250 -> S=0.14540 | S-M = +160,035.9751
+
+6. IRQ | pop= 48,007,437 | M=0.00560 -> S=0.00875 | S-M = +151,223.4266
+
+7. KEN | pop= 58,636,412 | M=0.40380 -> S=0.40635 | S-M = +149,522.8506
+
+8. MOZ | pop= 36,639,851 | M=0.81185 -> S=0.81580 | S-M = +144,727.4114
+
+9. SEN | pop= 19,366,548 | M=0.14735 -> S=0.15390 | S-M = +126,850.8894
+
+10. PAK | pop=259,299,791 | M=0.22080 -> S=0.22120 | S-M = +103,719.9164
+
+11. HTI | pop= 12,037,506 | M=0.47775 -> S=0.48545 | S-M = + 92,688.7962
+
+12. CIV | pop= 33,494,346 | M=0.15205 -> S=0.15435 | S-M = + 77,036.9958
+
+13. ZMB | pop= 22,521,915 | M=0.69510 -> S=0.69825 | S-M = + 70,944.0322
+
+14. ZAF | pop= 65,453,084 | M=0.17565 -> S=0.17645 | S-M = + 52,362.4672
+
+15. AGO | pop= 40,215,179 | M=0.42700 -> S=0.42830 | S-M = + 52,279.7327
+Top 15 Downward Revisions (M - S > 0, including India):
+
+16. IND | pop=1,476,625,576 | M=0.02380 -> S=0.01395 | S-M = -14,544,761.9236
+
+17. UGA | pop= 52,761,469 | M=0.52535 -> S=0.49655 | S-M = -1,519,530.3072
+
+18. IDN | pop=287,886,782 | M=0.03445 -> S=0.03175 | S-M = -777,294.3114
+
+19. SYR | pop= 26,472,497 | M=0.25065 -> S=0.22210 | S-M = -755,789.7894
+
+20. SDN | pop= 53,282,719 | M=0.40225 -> S=0.40010 | S-M = -114,557.8458
+
+21. ETH | pop=138,902,185 | M=0.27395 -> S=0.27350 | S-M = - 62,505.9832
+
+22. COD | pop=116,452,162 | M=0.81645 -> S=0.81595 | S-M = - 58,226.0810
+
+23. TCD | pop= 21,560,380 | M=0.39480 -> S=0.39215 | S-M = - 57,135.0070
+
+24. IRN | pop= 93,168,497 | M=0.02575 -> S=0.02515 | S-M = - 55,901.0982
+
+25. GHA | pop= 35,697,557 | M=0.31935 -> S=0.31815 | S-M = - 42,837.0684
+
+26. PNG | pop= 10,947,848 | M=0.42845 -> S=0.42530 | S-M = - 34,485.7212
+
+27. CHE | pop=  9,079,037 | M=0.00205 -> S=0.00065 | S-M = - 12,710.6518
+
+28. TKM | pop=  7,736,632 | M=0.02330 -> S=0.02215 | S-M = -  8,897.1268
+
+29. VNM | pop=102,177,431 | M=0.01035 -> S=0.01030 | S-M = -  5,108.8716
+
+30. TJK | pop= 10,978,599 | M=0.04645 -> S=0.04600 | S-M = -  4,940.3696
+======================================================================
+[6] SENSITIVITY MATRIX & COUNTEREXAMPLE THRESHOLD
+======================================================================
+S1 Baseline (version pop, WLD int net, common gross) : R1=96.473598% | R2=68.930563%
+S2a Unified Sept pop across common (P_S == P_M)      : R1=96.473598% | R2=68.930563%
+S2b Unified Sept WLD pop * WLD rate drop denominator : R1=96.437463% (denom=15,082,066.1297)
+S2c Unified Mar  WLD pop * WLD rate drop denominator : R1=96.438122% (denom=15,081,962.9969)
+S3a Common-217 net denom (excl GRL +39.6347 poor)    : R1=96.473340% | R2=68.930563%
+S3b All-218 gross denom (incl GRL |0-39.6347|)       : R1=96.473598% | R2=68.930433%
+S4  WLD unrounded pop*hc diff net denominator        : R1=96.473594% (denom=15,076,417.65564)
+S5  All-218 country unrounded sum net denominator    : R1=96.473594% (denom=15,076,417.65565)
+S6  Country-level integer-rounded poor before diff   : R1=96.473598% | R2=68.930564%
+Counterexample threshold for R2 < 50% : Non-IND gross |rev| must exceed 14,544,761.9236
+Actual Non-IND gross |rev| : 6,555,837.46625 (shortfall = 7,988,924.45735, factor = 2.218597x)
+======================================================================
+[7] CONSERVATIVE INDEPENDENT RATE-PERTURBATION BOUNDS (NOT OFFICIAL CIs)
+======================================================================
+delta = +-0.000005 (clamped [0,1]):
+Ratio 1 (fixed WLD int)    : [96.375655%, 96.571541%] (min >= 90%: True)
+Ratio 1 (WLD hc also +-d)  : [95.849233%, 97.104850%] (min >= 90%: True)
+Ratio 2 (exact coupled)    : [68.712675%, 69.053265%] (min <  50%: False)
+delta = +-0.000005 (unclamped +-d):
+Ratio 1 (fixed WLD int)    : [96.375655%, 96.571541%] (min >= 90%: True)
+Ratio 1 (WLD hc also +-d)  : [95.849233%, 97.104850%] (min >= 90%: True)
+Ratio 2 (exact coupled)    : [68.687180%, 69.053265%] (min <  50%: False)
+delta = +-0.00005 (clamped [0,1]):
+Ratio 1 (fixed WLD int)    : [95.494171%, 97.453025%] (min >= 90%: True)
+Ratio 1 (WLD hc also +-d)  : [90.522538%, 103.116318%] (min >= 90%: True)
+Ratio 2 (exact coupled)    : [66.793003%, 70.108548%] (min <  50%: False)
+delta = +-0.00005 (unclamped +-d):
+Ratio 1 (fixed WLD int)    : [95.494171%, 97.453025%] (min >= 90%: True)
+Ratio 1 (WLD hc also +-d)  : [90.522538%, 103.116318%] (min >= 90%: True)
+Ratio 2 (exact coupled)    : [66.550669%, 70.108548%] (min <  50%: False)
